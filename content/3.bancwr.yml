@@ -38,18 +38,18 @@ sections:
       width: 1600
       height: 1000
     features:
-      - title: Brand accounts
-        description: Several Nostr identities in one bunker, each granted to the members who may sign as it
+      - title: Departments
+        description: One identity per department, created in the console, with leads who add members and approve their department's posts
         icon: i-lucide-building-2
-      - title: Three roles
-        description: Admin, signer, and viewer, checked on every request
+      - title: Two roles and leads
+        description: Admin and signer, plus department leads, checked on every request
         icon: i-lucide-users
       - title: No key distribution
         description: Members never receive the nsec, and there is no field to enter one
         icon: i-lucide-shield-off
   - id: connections
     title: Controlled app connections over NIP-46
-    description: Nostr apps use Bancwr as a remote signer, but only once an administrator lets them. Each connection starts from a single-use token issued for a named member and limited to the event kinds you list. There is no "sign everything" grant, and the kinds you choose wait for an administrator's approval before anything is signed.
+    description: Nostr apps use Bancwr as a remote signer, but only through a connection someone on your team made. Each starts from a single-use token or the app's own nostrconnect:// code, for a named member and limited to the event kinds you list. There is no "sign everything" grant, and the kinds you choose wait for an administrator or a department lead to approve them before anything is signed.
     orientation: horizontal
     image:
       src: /img/screenshots/bancwr/connections.png
@@ -94,8 +94,8 @@ features:
     - title: NIP-46 remote signer
       description: Works with Nostr apps that support bunker:// connections
       icon: i-lucide-route
-    - title: Roles
-      description: Admin, signer, and viewer access to each identity
+    - title: Roles and departments
+      description: Admins, signers, and department leads, each limited to the identities they may sign as
       icon: i-lucide-users
     - title: Kind-scoped connections
       description: Each app signs only the event kinds you allow, and you can approve each one first
@@ -108,7 +108,7 @@ features:
       icon: i-lucide-file-text
 cta:
   title: Take control of your team's Nostr identity
-  description: Self-host Bancwr and decide who can sign on behalf of your organisation. Bancwr 0.1.0 is free, and published for testing and public review. Tell us what breaks in a GitHub issue, and report vulnerabilities privately through the security policy.
+  description: Self-host Bancwr and decide who can sign on behalf of your organisation. Bancwr 0.2.0 is free, and published for testing and public review. Tell us what breaks in a GitHub issue, and report vulnerabilities privately through the security policy.
   links:
     - label: Self-host it
       to: /docs/bancwr/installation
