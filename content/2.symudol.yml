@@ -6,6 +6,12 @@ seo:
 hero:
   headline: Symudol
   links:
+    - label: Get it on Google Play
+      to: https://play.google.com/store/apps/details?id=io.diogel.symudol
+      icon: i-simple-icons-googleplay
+      color: neutral
+      variant: outline
+      target: _blank
     - label: Get it on Zapstore
       to: https://zapstore.dev/apps/io.diogel.symudol
       icon: i-lucide-download
@@ -106,6 +112,10 @@ cta:
   title: Start signing safely on your phone
   description: Install Symudol and keep your Nostr keys out of the apps that ask for them.
   links:
+    - label: Get it on Google Play
+      to: https://play.google.com/store/apps/details?id=io.diogel.symudol
+      icon: i-simple-icons-googleplay
+      target: _blank
     - label: Get it on Zapstore
       to: https://zapstore.dev/apps/io.diogel.symudol
       icon: i-lucide-download
