@@ -77,6 +77,20 @@ const createPageSchema = () => z.object({
   })
 })
 
+// The video guides page, /resources (workspace#293). The videos themselves are the videos
+// collection; this holds the page copy and each playlist's title and description, in display order.
+const createResourcesSchema = () => z.object({
+  channel: createLinkSchema(),
+  playlists: z.array(z.object({
+    // Matches the playlist field of the videos collection.
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    title: z.string().nonempty(),
+    description: z.string().nonempty(),
+    // The playlist on YouTube. Leave it out until the playlist exists, and the link is hidden.
+    url: z.string().url().optional()
+  }))
+})
+
 export const collections = {
   index: defineCollection({
     source: '0.index.yml',
@@ -97,6 +111,11 @@ export const collections = {
     source: '3.bancwr.yml',
     type: 'page',
     schema: createPageSchema()
+  }),
+  resources: defineCollection({
+    source: '4.resources.yml',
+    type: 'page',
+    schema: createResourcesSchema()
   }),
   docs: defineCollection({
     source: '1.docs/**/*',

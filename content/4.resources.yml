@@ -1,0 +1,14 @@
+title: Video guides
+description: Step-by-step videos for setting up and using Porwr, one feature at a time.
+seo:
+  title: Porwr video guides
+  description: Watch Diogel's step-by-step videos on installing Porwr, backing up your vault and using each of its features.
+channel:
+  label: Visit the channel
+  to: https://www.youtube.com/@diogel-io
+  icon: i-simple-icons-youtube
+  target: _blank
+playlists:
+  - id: porwr-guides
+    title: Porwr guides
+    description: Each guide takes one area of Porwr, such as your keys, the sites you've connected, relays or zaps, and shows it on screen. A new guide comes out every week until 30 March 2027.

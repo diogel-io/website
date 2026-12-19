@@ -17,6 +17,9 @@ const columns = [{
     label: 'Docs',
     to: '/docs'
   }, {
+    label: 'Video guides',
+    to: '/resources'
+  }, {
     label: 'GitHub',
     to: 'https://github.com/diogel-io'
   }]

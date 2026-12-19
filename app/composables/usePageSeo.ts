@@ -108,3 +108,32 @@ export const useSoftwareApplicationJsonLd = (options: {
   'operatingSystem': options.operatingSystem,
   'publisher': ORGANIZATION
 })
+
+/**
+ * ItemList of VideoObjects (workspace#293), for a page that lists videos. Thumbnails are served from
+ * diogel.io; the embed URL is the privacy-enhanced player.
+ */
+export const useVideoListJsonLd = (videos: {
+  youtubeId: string
+  title: string
+  description: string
+  duration: number
+  published: string
+  thumbnail: string
+}[]) => useJsonLd({
+  '@type': 'ItemList',
+  'itemListElement': videos.map((video, index) => ({
+    '@type': 'ListItem',
+    'position': index + 1,
+    'item': {
+      '@type': 'VideoObject',
+      'name': video.title,
+      'description': video.description,
+      'thumbnailUrl': `${SITE_URL}${video.thumbnail}-1280.webp`,
+      'uploadDate': video.published,
+      'duration': isoDuration(video.duration),
+      'embedUrl': embedUrl(video.youtubeId),
+      'url': watchUrl(video.youtubeId)
+    }
+  }))
+})

@@ -13,6 +13,10 @@ const items = computed(() => [{
   label: 'Bancwr',
   to: '/bancwr',
   active: route.path.startsWith('/bancwr')
+}, {
+  label: 'Video guides',
+  to: '/resources',
+  active: route.path.startsWith('/resources')
 }])
 </script>
 
