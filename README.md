@@ -64,6 +64,22 @@ Page copy lives in `content/`, not in the Vue templates.
 - **Images and screenshots:** `public/img/`, with product screenshots in `public/img/screenshots/<product>/` and logos in `public/img/logo/`.
 - **Explainer videos:** `public/video/`. Netlify caches `/video/*` permanently, so a new render needs a new file name, not a replacement under the same name.
 
+### Adding a video
+
+Each video on the Diogel YouTube channel has one file in `content/videos/`, which the docs pages and the resources page read.
+
+1. Create `content/videos/<slug>.yml`. The fields are set by `shared/video-schema.ts`: the YouTube id, title, a one-sentence description, the length in seconds, the publish date, the product, the playlist, its position in the playlist, the thumbnail and, optionally, the docs page it belongs on. Copy an existing file as a starting point.
+2. Export its thumbnail from the workspace (`60-marketing/brand/social/youtube/thumbnails/`) at 2 widths:
+
+   ```bash
+   magick <slug>.png -quality 82 public/img/videos/<slug>-1280.webp
+   magick <slug>.png -resize 640x -quality 82 public/img/videos/<slug>-640.webp
+   ```
+
+3. Add the file on the day the video is published, so the site never links to a private video.
+
+`pnpm dev` and `pnpm build` stop with an error if an entry doesn't fit the schema, if a thumbnail is missing, or if 2 videos share a position in the same playlist (`modules/check-videos.ts`).
+
 Changing page layout or structure means editing `app/pages/`. The product pages share the same template, so a layout change usually needs mirroring across them. See [`CLAUDE.md`](CLAUDE.md) for the architecture.
 
 ## Checking a change
