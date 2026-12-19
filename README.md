@@ -76,7 +76,9 @@ Each video on the Diogel YouTube channel has one file in `content/videos/`, whic
    magick <slug>.png -resize 640x -quality 82 public/img/videos/<slug>-640.webp
    ```
 
-3. Add the file on the day the video is published, so the site never links to a private video.
+3. Add the file only after the YouTube upload has gone public. The site is prerendered, so an entry for a scheduled video would show a player that can't play yet.
+
+Setting `docs` to a docs page's path, such as `/docs/porwr/keys`, puts the video at the top of that page as a click-to-play block (`app/components/VideoGuide.vue`). The markdown doesn't change. A page with more than 1 video lists them in `position` order.
 
 `pnpm dev` and `pnpm build` stop with an error if an entry doesn't fit the schema, if a thumbnail is missing, or if 2 videos share a position in the same playlist (`modules/check-videos.ts`).
 

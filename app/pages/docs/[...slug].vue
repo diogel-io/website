@@ -16,6 +16,11 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
   })
 })
 
+// Video guides for this page (workspace#292): every video whose docs field is this path.
+const { data: videos } = await useAsyncData(`${route.path}-videos`, () => {
+  return queryCollection('videos').where('docs', '=', route.path).order('position', 'ASC').all()
+})
+
 // Docs pages share titles across products ("Installation"), so product pages name the product.
 const DOCS_SECTIONS: Record<string, string> = { porwr: 'Porwr', symudol: 'Symudol', bancwr: 'Bancwr' }
 const section = DOCS_SECTIONS[route.path.split('/')[2] || '']
@@ -44,6 +49,28 @@ if (crumbs.length > 1) useBreadcrumbJsonLd(crumbs)
     />
 
     <UPageBody>
+      <!-- The first video full width, and any others 2 to a row, so the text isn't pushed far down. -->
+      <section
+        v-if="videos?.length"
+        :aria-label="videos.length > 1 ? 'Video guides' : 'Video guide'"
+      >
+        <h2
+          v-if="videos.length > 1"
+          class="mb-4 text-lg font-semibold text-highlighted"
+        >
+          Video guides
+        </h2>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <VideoGuide
+            v-for="(video, index) in videos"
+            :key="video.youtubeId"
+            :video="video"
+            :compact="index > 0"
+            :class="{ 'sm:col-span-2': index === 0 }"
+          />
+        </div>
+      </section>
+
       <ContentRenderer
         v-if="page.body"
         :value="page"
