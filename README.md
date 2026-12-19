@@ -13,6 +13,7 @@ Built with [Nuxt 4](https://nuxt.com), [Nuxt UI 4](https://ui.nuxt.com), [Nuxt C
 | Symudol, the mobile signer | [/symudol](https://diogel.io/symudol) | `content/2.symudol.yml` |
 | Bancwr, the self-hosted team bunker | [/bancwr](https://diogel.io/bancwr) | `content/3.bancwr.yml` |
 | Docs | [/docs](https://diogel.io/docs) | `content/1.docs/` |
+| Video guides | [/resources](https://diogel.io/resources) | `content/4.resources.yml`, with the videos in `content/videos/` |
 
 ## Prerequisites
 
