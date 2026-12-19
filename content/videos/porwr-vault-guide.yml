@@ -1,0 +1,10 @@
+youtubeId: S3EVR0-nECI
+title: 'Porwr: create your vault and back up your Nostr key'
+description: Create your Porwr vault, learn why its password can't be recovered, and back up your key.
+duration: 175
+published: '2026-11-01'
+product: porwr
+playlist: porwr-guides
+position: 2
+thumbnail: /img/videos/porwr-vault-guide
+docs: /docs/porwr/keys

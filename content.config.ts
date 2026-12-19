@@ -1,4 +1,5 @@
 import { defineCollection, z } from '@nuxt/content'
+import { createVideoSchema } from './shared/video-schema'
 
 const variantEnum = z.enum(['solid', 'outline', 'subtle', 'soft', 'ghost', 'link'])
 const colorEnum = z.enum(['primary', 'secondary', 'neutral', 'error', 'warning', 'success', 'info'])
@@ -100,6 +101,11 @@ export const collections = {
   docs: defineCollection({
     source: '1.docs/**/*',
     type: 'page'
+  }),
+  videos: defineCollection({
+    source: 'videos/*.yml',
+    type: 'data',
+    schema: createVideoSchema()
   }),
   // Policy pages served at the site root, such as /privacy (app/pages/privacy.vue).
   legal: defineCollection({
